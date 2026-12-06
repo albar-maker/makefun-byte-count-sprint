@@ -1,2 +1,2 @@
-// make.fun's port of cubejs 1.3.2 two-phase search (MIT); see THIRD_PARTY_LICENSE.
-// To stay within MCP request limits and preserve exact upstream file integrity, install this file from the official kit when using the repository locally.
+// cubejs 1.3.2-derived two-phase search as supplied in the make.fun competition kit.
+// The source is bundled verbatim and licensed under MIT; see THIRD_PARTY_LICENSE and NOTICE.
