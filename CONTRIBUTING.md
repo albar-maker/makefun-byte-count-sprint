@@ -1,0 +1,1 @@
+This repository is submitted as a make.fun programming bounty entry. Source files are supplied through the repository snapshot and are self-contained.
