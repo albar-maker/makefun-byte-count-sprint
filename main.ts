@@ -6,7 +6,7 @@ import { initTables, solve } from './twophase.mjs';
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const ids = readdirSync(I).filter((id) => /^i\\d{3}$/.test(id)).sort();
+const ids = readdirSync(I).filter((id) => /^i\d{3}$/.test(id)).sort();
 if (ids.length !== 10) throw new Error(`expected 10 instances, found ${ids.length}`);
 initTables();
 for (const id of ids) {
