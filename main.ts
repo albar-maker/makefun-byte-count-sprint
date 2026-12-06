@@ -2,9 +2,10 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+const here = new URL('.', import.meta.url);
 for (const name of ['cube', 'twophase']) {
-  const compact = readFileSync(new URL(`./${name}.mjs.gz.b64`, import.meta.url), 'utf8').trim();
-  writeFileSync(new URL(`./${name}.mjs`, import.meta.url), gunzipSync(Buffer.from(compact, 'base64')));
+  const compact = readFileSync(new URL(`${name}.mjs.gz.b64`, here), 'utf8').trim();
+  writeFileSync(new URL(`${name}.mjs`, here), gunzipSync(Buffer.from(compact, 'base64')));
 }
 const { Cube, moveName } = await import('./cube.mjs');
 const { initTables, solve } = await import('./twophase.mjs');
