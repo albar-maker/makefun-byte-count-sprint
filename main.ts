@@ -1,8 +1,13 @@
 // Deterministic Kociemba two-phase search. Fixed node budget per instance.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Cube, moveName } from './cube.mjs';
-import { initTables, solve } from './twophase.mjs';
+import { gunzipSync } from 'node:zlib';
+for (const name of ['cube', 'twophase']) {
+  const compact = readFileSync(new URL(`./${name}.mjs.gz.b64`, import.meta.url), 'utf8').trim();
+  writeFileSync(new URL(`./${name}.mjs`, import.meta.url), gunzipSync(Buffer.from(compact, 'base64')));
+}
+const { Cube, moveName } = await import('./cube.mjs');
+const { initTables, solve } = await import('./twophase.mjs');
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const ids = readdirSync(I).filter((id) => /^i\d{3}$/.test(id)).sort();
